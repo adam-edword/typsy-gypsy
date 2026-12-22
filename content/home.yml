@@ -1,3 +1,7 @@
+hero:
+  tagline: Your new favorite cover band. We bring the rock, you bring the Typsy.
+  button: BOOK US
+  link: '#contact'
 band_title: MEET THE BAND
 members:
   - name: Paul Karrmann

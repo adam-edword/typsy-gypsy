@@ -124,7 +124,6 @@ content:
     type: file
     path: content/site.yml
     fields:
-      - { name: tagline, type: text, label: Tagline under TYPSY GYPSY }
       - name: hero_still
         label: Home photo (shows if the video can't play)
         type: object
@@ -157,6 +156,18 @@ content:
     type: file
     path: content/home.yml
     fields:
+      - name: hero
+        label: Top of the page
+        type: object
+        description: The words and button over the video. The big TYPSY GYPSY and the video stay as they are.
+        fields:
+          - { name: tagline, type: text, label: Tagline, description: The line under TYPSY GYPSY. Leave it empty to hide it. }
+          - { name: button, type: string, label: Button words, default: BOOK US, description: Leave it empty to hide the button. }
+          - name: link
+            label: Button goes to
+            type: string
+            default: "#contact"
+            description: "A page on this site, like #contact, #weddings or #set-list. Or a full address starting with https://, mailto: or tel:. Anything else hides the button."
       - { name: band_title, type: string, label: Band heading }
       - name: members
         label: Band members

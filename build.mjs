@@ -14,11 +14,14 @@ const read = async f => yaml.load(await fs.readFile(path.join(ROOT, f), 'utf8'))
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // plain text with [words](link) links; a single line break becomes <br>
 const inline = s => esc(String(s ?? '').trim())
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => safeLink(u) ? `<a href="${u}"${ext(u)}>${t}</a>` : t)
   .replace(/\n/g, '<br>');
 // blank lines split paragraphs
 const paras = s => String(s ?? '').trim().split(/\n\s*\n/).filter(Boolean);
 const tel = s => 'tel:' + String(s).replace(/[^\d+]/g, '');
+// links from the CMS: site sections (#contact), site paths (/x), https, mailto and tel only; anything else is dropped
+const safeLink = u => { u = String(u ?? '').trim(); return /^(#[\w-]*|\/(?!\/)\S*|https:\/\/\S+|mailto:\S+|tel:[\d+()\s.-]+)$/i.test(u) ? u : ''; };
+const ext = u => /^https:/i.test(u) ? ' target="_blank" rel="noopener"' : '';
 
 // ---------- photos ----------
 // each spot gets a size; "square" spots are auto-cropped to the most interesting part of the photo
@@ -233,7 +236,10 @@ const homeBlocks = (home.sections || []).length ? `<div class="page blocks">\n${
 
 // data dropped into the page script; < is escaped so text can't close the script tag
 const jsArr = a => '[\n' + a.map(x => '  ' + JSON.stringify(x).replace(/</g, '\\u003c')).join(',\n') + '\n]';
-const vars = { tagline: esc(site.tagline), 'hero.src': hero?.src || '', 'hero.alt': esc(site.hero_still?.alt),
+const h = home.hero || {}, heroLink = safeLink(h.link), tagline = String(h.tagline ?? '').trim();
+const heroText = (tagline ? `<p data-r style="--d:.7s">${esc(tagline)}</p>\n    ` : '')
+  + (heroLink && String(h.button ?? '').trim() ? `<a class="btn" href="${esc(heroLink)}"${ext(heroLink)} data-r style="--d:.85s">${esc(String(h.button).trim())}</a>` : '');
+const vars = { hero_text: heroText, description: esc(tagline || 'Typsy Gypsy, a live cover band.'), 'hero.src': hero?.src || '', 'hero.alt': esc(site.hero_still?.alt),
   instagram: esc(site.socials.instagram), facebook: esc(site.socials.facebook), band_title: esc(home.band_title), email: esc(site.booking.email) };
 html = html
   .replace(/<!--@view:([\w-]+)-->/g, (_, v) => views[v])
