@@ -132,8 +132,15 @@ nav .home{font-size:.9em}
 @media(hover:hover){.slist li:hover b{color:var(--green)}}
 .slist .mono{font-size:12px;color:#ffffff80}
 
+/* homepage set list teaser sits on cream like the band section: dark, cream, dark, cream, then the footer card */
+.cset{background:var(--cream);color:#000}
+.cset .songs{padding:47px 0 105px}
+.cset .songcount{opacity:.65!important}
+.cset .slist li{border-bottom-color:#0000001f}
+.cset .slist .mono{color:#000000a6}
+@media(hover:hover){.cset .slist li:hover b{color:inherit}}
 /* footer: massive edge-to-edge wordmark */
-.foot{--fp:clamp(20px,5vw,64px);margin:0 15px;border-radius:20px 20px 0 0;background:#151515;overflow:hidden;padding:clamp(40px,6vw,88px) var(--fp) 0}
+.foot{--fp:clamp(20px,5vw,64px);margin:15px 15px 0;border-radius:20px 20px 0 0;background:#151515;overflow:hidden;padding:clamp(40px,6vw,88px) var(--fp) 0}
 .foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:48px}
 .foot-cta p{margin:0 0 22px;max-width:14ch;font-weight:700;font-size:clamp(30px,3.4vw,48px);line-height:1.02;letter-spacing:-.045em}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
@@ -151,33 +158,32 @@ nav .home{font-size:.9em}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .foot-base a{color:inherit;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}.foot-base a:hover,.foot-base a:focus-visible{color:#fff;text-decoration-color:currentColor}.foot-base a:focus-visible{outline:2px solid #00ecae;outline-offset:3px;border-radius:2px}
 .credits{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}.foot-base a.ps{white-space:nowrap}.ps-mark{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.3em}
-/* watch: a full-width green band between the dark shows and the cream band section; YouTube loads only on click; one video plays at a time */
-.watch{background:var(--green);color:#000;padding:47px 0 105px}
-.wwrap{width:min(1024px,calc(100% - 40px));margin:0 auto}
-.watch h2{margin:0 0 28px;font-size:clamp(46px,4.9vw,71px)}
+/* watch: YouTube cards load the player only on click; clip row reuses the photo carousel; one video plays at a time */
+.watch{width:min(1024px,calc(100% - 40px));margin:0 auto;padding:124px 0 150px}
+.watch>h2{margin:0 0 28px;font-size:clamp(46px,4.9vw,71px)}
 .yt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 .yt figure{margin:0}
 .ytbox{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
 .ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ytb{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center;border-radius:20px}
+.ytb{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
 .ytb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease),filter .8s}
 .ytb:hover img,.ytb:focus-visible img{scale:1.04;filter:brightness(.85)}
-.ytb:focus-visible{outline:3px solid #000;outline-offset:3px}
-.play{position:relative;width:76px;height:76px;border-radius:50%;background:#000;display:grid;place-items:center;box-shadow:0 6px 24px #0006;transition:scale .3s var(--ease)}
-.play::before{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--green)}
+.ytb:focus-visible{outline:3px solid var(--green);outline-offset:-3px;border-radius:20px}
+.play{position:relative;width:76px;height:76px;border-radius:50%;background:var(--green);display:grid;place-items:center;transition:scale .3s var(--ease)}
+.play::before{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #000}
 .ytb:hover .play,.ytb:focus-visible .play{scale:1.08}
 .yt figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:14px;font-weight:700;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.03em;line-height:1.2}
-.yt figcaption .mono{font-size:12px;color:#000000b3;flex:none}
+.yt figcaption .mono{font-size:12px;opacity:.5;flex:none}
 .clips{margin-top:72px}
 .clips figure{position:relative}
 .clips video{display:block;height:clamp(380px,40vw,560px);aspect-ratio:9/16;width:auto;border-radius:20px;background:#000;object-fit:cover;transition:scale .8s var(--ease),filter .8s}
 .clips figure:not(.on) video{scale:.94;filter:brightness(.6) saturate(.8)}
-.clips video:focus-visible{outline:3px solid #000;outline-offset:3px}
+.watch .ctl button{border-color:#fff;color:#fff}
+.watch .ctl button:hover,.watch .ctl button:focus-visible{background:#fff;color:#000}
 .press{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:56px;font-size:16px}
-.press a{color:#000;text-decoration:underline;text-decoration-color:#00000066;text-underline-offset:4px;transition:text-decoration-color .2s}
-.press a:hover,.press a:focus-visible{text-decoration-color:currentColor}
-.press a:focus-visible{outline:2px solid #000;outline-offset:3px;border-radius:2px}
-@media(max-width:900px){.watch{padding-bottom:72px}.clips{margin-top:48px}.clips video{height:min(70svh,520px)}}
+.press a{color:#ffffffb3;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.press a:hover,.press a:focus-visible{color:#fff;text-decoration-color:currentColor}
+@media(max-width:900px){.watch{padding:80px 0 100px}.clips{margin-top:48px}.clips video{height:min(70svh,520px)}}
 @media(max-width:600px){.foot-base{flex-direction:column;gap:6px}.credits{flex-direction:column;align-items:flex-start}.credit-sep{display:none}}
 /* content blocks added from Pages CMS */
 .tblock{max-width:none}
@@ -379,7 +385,8 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
   .contact{grid-template-columns:1fr}
   #bookForm{grid-template-columns:1fr}
     .cta{padding:28px}
-  .foot{margin:0 10px}
+  .foot{margin:10px 10px 0}
+  .cset .songs{padding-bottom:72px}
   .foot-top{grid-template-columns:1fr}
   .foot-cols{grid-template-columns:1fr}
   .foot-cols>div:last-child{grid-column:1/-1;flex-direction:row;gap:24px}
@@ -428,15 +435,6 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
   <div class="sall" id="showsMore" hidden><button class="btn" type="button" aria-expanded="false" aria-controls="list">SHOW ALL</button></div>
 </section>
 
-<section class="watch" id="watch" aria-labelledby="watchTitle">
-  <div class="wwrap">
-    <h2 class="spray" id="watchTitle" data-r>{{watch_title}}</h2>
-    <div class="yt" id="yt"></div>
-  </div>
-  <div class="track clips" id="clips" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Live clips"></div>
-  <div class="ctl" id="clipCtl"><button id="cprev" aria-label="Previous clip">&larr;</button><span class="mono" id="ccount" aria-live="polite"></span><button id="cnext" aria-label="Next clip">&rarr;</button></div>
-  <div class="wwrap press" id="press"></div>
-</section>
 
 <section class="band" id="band">
   <canvas id="paper" hidden></canvas>
@@ -445,11 +443,18 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
   <div class="track" id="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Band photos"></div>
   <div class="ctl"><button id="prev" aria-label="Previous photo">&larr;</button><span class="mono" id="count" aria-live="polite"></span><button id="next" aria-label="Next photo">&rarr;</button></div>
 </section>
-<section class="songs" id="songs">
+<section class="watch" id="watch" aria-labelledby="watchTitle">
+  <h2 class="spray" id="watchTitle" data-r>{{watch_title}}</h2>
+  <div class="yt" id="yt"></div>
+  <div class="track clips" id="clips" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Live clips"></div>
+  <div class="ctl" id="clipCtl"><button id="cprev" aria-label="Previous clip">&larr;</button><span class="mono" id="ccount" aria-live="polite"></span><button id="cnext" aria-label="Next clip">&rarr;</button></div>
+  <div class="press" id="press"></div>
+</section>
+<section class="cset" id="songs"><div class="songs">
   <div class="shows-head" data-r><h2 class="spray">SET LIST</h2><span class="mono songcount" style="opacity:.5;font-size:12px"></span></div>
   <div class="spreview" data-r><ul class="slist" id="songPreview"></ul></div>
   <div class="sall" data-r><a class="btn" href="#set-list">SHOW ALL</a></div>
-</section>
+</div></section>
 <!--@home-sections-->
 </div>
 
@@ -781,7 +786,7 @@ function grainTile(base, strength, size=256){
   }
   ctx.putImageData(img,0,0); return cv.toDataURL();
 }
-document.getElementById('band').style.background = `url(${grainTile([255,250,239],27)})`;
+{ const t=`url(${grainTile([255,250,239],27)})`; document.getElementById('band').style.background=t; document.getElementById('songs').style.background=t; }
 
 // moving grain over the hero photo (Mercury's grainy film look)
 {
