@@ -636,7 +636,6 @@ function clampShows(){
   const stop=()=>{ running.forEach(a=>a.cancel()); running=[]; if(settle){ const s=settle; settle=null; s() } };
   const bez=(x1,y1,x2,y2)=>t=>{ let a=0,b=1,s=t; for(let i=0;i<24;i++){ s=(a+b)/2; (3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s<t)?a=s:b=s } return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s };
   const easeFn=bez(.2,.7,.1,1); // same curve as --ease
-  const log=/motionlog/.test(location.search)?[]:null;
   btn.onclick=()=>{
     stop();
     const open=btn.getAttribute('aria-expanded')!='true';
@@ -661,7 +660,6 @@ function clampShows(){
     btn.setAttribute('aria-expanded',false); btn.textContent='SHOW ALL';
     html.style.overflowAnchor='none'; list.style.overflow='hidden'; list.style.height=from+'px';
     fx.forEach(r=>r.style.transition='none');
-    if (log) log.length=0;
     const frame=now=>{
       t0||=now;
       const p=Math.min(1,(now-t0)/D), e=easeFn(p), h=from+(to-from)*e, a=1-e;
@@ -670,7 +668,6 @@ function clampShows(){
       extra.forEach(r=>r.style.opacity=1-Math.min(1,p/.35)); // gone early, all together
       peekRow.style.webkitMaskImage=peekRow.style.maskImage=`linear-gradient(to bottom,#000,rgba(0,0,0,${a}) 85%)`; // eases into the .peek fade
       peekRow.style.borderBottomColor=`rgba(255,255,255,${.15*a})`;
-      if (log) log.push([Math.round(now-t0),+btn.getBoundingClientRect().top.toFixed(1),+scrollY.toFixed(1),Math.round(h)]);
       if (p<1) raf=requestAnimationFrame(frame); else stop();
     };
     settle=()=>{
@@ -678,9 +675,6 @@ function clampShows(){
       html.style.overflowAnchor=''; list.style.overflow=''; list.style.height='';
       fx.forEach(r=>{ r.style.transition=r.style.opacity=r.style.webkitMaskImage=r.style.maskImage=r.style.borderBottomColor='' });
       set(false);
-      if (log) requestAnimationFrame(()=>{ log.push(['after',+btn.getBoundingClientRect().top.toFixed(1),+scrollY.toFixed(1),list.offsetHeight]);
-        let pre=document.getElementById('motionlog'); if(!pre){ pre=document.createElement('pre'); pre.id='motionlog'; pre.style.cssText='position:fixed;left:0;top:70px;z-index:99;background:#000;color:#0f0;font:11px monospace;padding:6px;max-height:80vh;overflow:auto'; document.body.append(pre) }
-        pre.textContent='ms btnTop scrollY h\n'+log.map(r=>r.join(' ')).join('\n') });
     };
     raf=requestAnimationFrame(frame);
   };
