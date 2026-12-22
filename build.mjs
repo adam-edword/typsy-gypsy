@@ -203,7 +203,7 @@ const footer = s => `<footer class="foot" id="foot">
       <div data-r style="--d:.24s"><a href="${esc(s.socials.instagram)}">Instagram</a><a href="${esc(s.socials.facebook)}">Facebook</a></div>
     </div>
   </div>
-  <div class="foot-base"><span>&copy; <span id="yr">${new Date().getFullYear()}</span> Typsy Gypsy</span><span>${inline(s.footer.slogan)}</span></div>
+  <div class="foot-base"><span>&copy; <span id="yr">${new Date().getFullYear()}</span> Typsy Gypsy</span><span>Site by <a href="https://portfolio.eddtv.org" target="_blank" rel="noopener">Adam Edwards</a></span><span>${inline(s.footer.slogan)}</span></div>
   <div class="foot-word spray" id="footWord" aria-hidden="true">TYPSY GYPSY</div>
 </footer>`;
 
