@@ -642,7 +642,7 @@ function clampShows(){
     const open=btn.getAttribute('aria-expanded')!='true';
     if (matchMedia('(prefers-reduced-motion: reduce)').matches){ set(open); return }
     rows.forEach(r=>r.classList.add('in')); // rows skip their scroll reveal, this animation shows them
-    const from=list.offsetHeight; set(!open); const to=list.offsetHeight; set(true);
+    const from=list.offsetHeight; set(open); const to=list.offsetHeight; set(true); // to = height once this click settles
     if (open){
       const ease=getComputedStyle(document.documentElement).getPropertyValue('--ease').trim()||'ease-out', D=480, full=list.offsetHeight;
       const go=(el,kf,o)=>{ const a=el.animate(kf,{duration:D,easing:ease,fill:'both',...o}); running.push(a); return a };
