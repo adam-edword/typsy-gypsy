@@ -23,7 +23,12 @@ No build variables are needed: `.node-version` sets Node 22. Every push to `main
 
 ### Booking form email
 
-The form emails through Resend (free tier). `FROM_EMAIL` and `TO_EMAIL` are already set in `wrangler.jsonc`. In Resend, verify the domain typsygypsyband.com and make an API key. Then in Cloudflare, open the Worker > Settings > Variables and secrets and add `RESEND_API_KEY` as a **Secret**. Until it's set, the form tells visitors to email the band instead.
+The form emails typsygypsybooking@gmail.com through Cloudflare's own Email Service (free for verified addresses, no API key). The `send_email` binding in `wrangler.jsonc` can only send to that one address. One-time setup in the Cloudflare dashboard, under Compute > Email Service:
+
+1. **Email Sending > Onboard Domain:** pick typsygypsyband.com. Cloudflare adds its own DNS records.
+2. **Email Routing > Destination Addresses:** add typsygypsybooking@gmail.com, then click the link in the verification email that arrives in that inbox.
+
+If a send fails, the visitor is told to email the band directly, and the Worker's logs show the error code.
 
 ### Domain
 
@@ -32,7 +37,6 @@ A Worker custom domain needs the domain's DNS on Cloudflare, so the domain stays
 1. Cloudflare dashboard > Add a domain > `typsygypsyband.com`, Free plan. Cloudflare copies the existing DNS records; check that any email (MX) records came over.
 2. At GoDaddy, change the domain's nameservers to the two Cloudflare gives you, and wait for Cloudflare to show the domain as active.
 3. Worker > Settings > Domains & Routes > Add > Custom domain: `typsygypsyband.com`, then again for `www.typsygypsyband.com`. Remove any old A or CNAME records for those names first if Cloudflare says they conflict.
-4. Add Resend's DNS records in Cloudflare's DNS page (not GoDaddy).
 
 ## Editing in Pages CMS
 
