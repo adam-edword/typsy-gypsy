@@ -630,25 +630,59 @@ function clampShows(){
     btn.setAttribute('aria-expanded',open); btn.textContent=open?'SHOW LESS':'SHOW ALL';
   };
   set(false);
-  // open: height eases down, the 7th row's fade lifts, the rest rise in with a small stagger; close plays it back
+  // open: height eases down, the 7th row's fade lifts, the rest rise in with a small stagger
+  // close: one frame loop folds the list up into the button, scrolling with it so the button holds still
   let running=[], settle=null;
   const stop=()=>{ running.forEach(a=>a.cancel()); running=[]; if(settle){ const s=settle; settle=null; s() } };
+  const bez=(x1,y1,x2,y2)=>t=>{ let a=0,b=1,s=t; for(let i=0;i<24;i++){ s=(a+b)/2; (3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s<t)?a=s:b=s } return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s };
+  const easeFn=bez(.2,.7,.1,1); // same curve as --ease
+  const log=/motionlog/.test(location.search)?[]:null;
   btn.onclick=()=>{
     stop();
     const open=btn.getAttribute('aria-expanded')!='true';
     if (matchMedia('(prefers-reduced-motion: reduce)').matches){ set(open); return }
-    const ease=getComputedStyle(document.documentElement).getPropertyValue('--ease').trim()||'ease-out', D=480;
     rows.forEach(r=>r.classList.add('in')); // rows skip their scroll reveal, this animation shows them
-    const from=list.offsetHeight; set(!open); const closed=open?from:list.offsetHeight; set(true); const full=list.offsetHeight;
-    const go=(el,kf,o)=>{ const a=el.animate(kf,{duration:D,easing:ease,fill:'both',...o}); running.push(a); return a };
-    list.style.overflow='hidden';
-    const h=go(list,[{height:(open?closed:full)+'px'},{height:(open?full:closed)+'px'}]);
-    go(peekRow,[{opacity:open?.45:1},{opacity:open?1:.45}]);
-    extra.forEach((r,i)=>go(r,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{delay:(open?i:extra.length-1-i)*40,duration:D*.8,direction:open?'normal':'reverse'}));
-    if (!open){ set(true); peekRow.classList.add('peek'); btn.setAttribute('aria-expanded',false); btn.textContent='SHOW ALL';
-      const top=list.getBoundingClientRect().top; if(top<0) scrollBy({top:-Math.min(full-closed,-top),behavior:'smooth'}) } // keep the visitor near the list as it shrinks
-    settle=()=>{ list.style.overflow=''; running.forEach(a=>a.cancel()); running=[]; set(open) };
-    h.onfinish=()=>{ if(settle){ const s=settle; settle=null; s() } };
+    const from=list.offsetHeight; set(!open); const to=list.offsetHeight; set(true);
+    if (open){
+      const ease=getComputedStyle(document.documentElement).getPropertyValue('--ease').trim()||'ease-out', D=480, full=list.offsetHeight;
+      const go=(el,kf,o)=>{ const a=el.animate(kf,{duration:D,easing:ease,fill:'both',...o}); running.push(a); return a };
+      list.style.overflow='hidden';
+      const h=go(list,[{height:from+'px'},{height:full+'px'}]);
+      go(peekRow,[{opacity:.45},{opacity:1}]);
+      extra.forEach((r,i)=>go(r,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{delay:i*40,duration:D*.8}));
+      settle=()=>{ list.style.overflow=''; running.forEach(a=>a.cancel()); running=[]; set(true) };
+      h.onfinish=()=>{ if(settle){ const s=settle; settle=null; s() } };
+      return;
+    }
+    const D=520, html=document.documentElement, y0=scrollY, fx=[...extra,peekRow];
+    let steer=true, raf=0, t0=0;
+    const quit=()=>steer=false, evs=['wheel','touchstart','keydown'];
+    evs.forEach(e=>addEventListener(e,quit,{passive:true}));
+    btn.setAttribute('aria-expanded',false); btn.textContent='SHOW ALL';
+    html.style.overflowAnchor='none'; list.style.overflow='hidden'; list.style.height=from+'px';
+    fx.forEach(r=>r.style.transition='none');
+    if (log) log.length=0;
+    const frame=now=>{
+      t0||=now;
+      const p=Math.min(1,(now-t0)/D), e=easeFn(p), h=from+(to-from)*e, a=1-e;
+      list.style.height=h+'px';
+      if (steer) scrollTo({top:y0+h-from,behavior:'instant'});
+      extra.forEach(r=>r.style.opacity=1-Math.min(1,p/.35)); // gone early, all together
+      peekRow.style.webkitMaskImage=peekRow.style.maskImage=`linear-gradient(to bottom,#000,rgba(0,0,0,${a}) 85%)`; // eases into the .peek fade
+      peekRow.style.borderBottomColor=`rgba(255,255,255,${.15*a})`;
+      if (log) log.push([Math.round(now-t0),+btn.getBoundingClientRect().top.toFixed(1),+scrollY.toFixed(1),Math.round(h)]);
+      if (p<1) raf=requestAnimationFrame(frame); else stop();
+    };
+    settle=()=>{
+      cancelAnimationFrame(raf); evs.forEach(e=>removeEventListener(e,quit));
+      html.style.overflowAnchor=''; list.style.overflow=''; list.style.height='';
+      fx.forEach(r=>{ r.style.transition=r.style.opacity=r.style.webkitMaskImage=r.style.maskImage=r.style.borderBottomColor='' });
+      set(false);
+      if (log) requestAnimationFrame(()=>{ log.push(['after',+btn.getBoundingClientRect().top.toFixed(1),+scrollY.toFixed(1),list.offsetHeight]);
+        let pre=document.getElementById('motionlog'); if(!pre){ pre=document.createElement('pre'); pre.id='motionlog'; pre.style.cssText='position:fixed;left:0;top:70px;z-index:99;background:#000;color:#0f0;font:11px monospace;padding:6px;max-height:80vh;overflow:auto'; document.body.append(pre) }
+        pre.textContent='ms btnTop scrollY h\n'+log.map(r=>r.join(' ')).join('\n') });
+    };
+    raf=requestAnimationFrame(frame);
   };
 }
 // date and city columns share one width (the widest of any row), so every show name sits on the same center line
