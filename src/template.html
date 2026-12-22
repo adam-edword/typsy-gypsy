@@ -120,6 +120,8 @@ nav .home{font-size:.9em}
 .songs h1{margin:0;font-size:clamp(46px,6vw,96px)}
 .spreview{margin-top:20px;-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 95%);mask-image:linear-gradient(to bottom,#000 35%,transparent 95%)}
 .sall{display:flex;justify-content:center;margin-top:-8px}
+#showsMore{margin-top:28px}#showsMore button{border:0;cursor:pointer;font-family:Rubik,sans-serif}
+.row.peek{-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none;border-bottom-color:transparent}
 .songs input{width:100%;margin:28px 0 8px;padding:14px 0;background:none;border:0;border-bottom:1px solid #ffffff55;color:#fff;font:16px "Rubik Mono One",monospace;outline:none;transition:border-color .3s}
 .songs input:focus{border-color:var(--green)}
 .songs input::placeholder{color:#ffffff60}
@@ -393,6 +395,7 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
     </div>
   </div>
   <div class="list" id="list"></div>
+  <div class="sall" id="showsMore" hidden><button class="btn" type="button" aria-expanded="false" aria-controls="list">SHOW ALL</button></div>
 </section>
 
 <section class="band" id="band">
@@ -612,11 +615,25 @@ function renderShows(shows){
   list.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
   // shows load after the page, which pushes the band and set list down; keep an old /meet-the-band link on target
   fitShowSides(); document.fonts.ready.then(fitShowSides);
+  clampShows();
   const h=location.hash.slice(1); if(h=='band'||h=='songs') document.getElementById(h).scrollIntoView();
+}
+// homepage shows: the next 6 in full, a 7th faded out, and Show all opens the rest in place
+function clampShows(){
+  const LIMIT=6, list=document.getElementById('list'), wrap=document.getElementById('showsMore'), btn=wrap.querySelector('button');
+  const rows=[...list.querySelectorAll('.row')];
+  wrap.hidden = rows.length<=LIMIT;
+  if (wrap.hidden) return;
+  const set=open=>{
+    rows.forEach((r,i)=>{ const peek=!open&&i===LIMIT; r.hidden=!open&&i>LIMIT; r.classList.toggle('peek',peek); r.inert=peek; peek?r.setAttribute('aria-hidden','true'):r.removeAttribute('aria-hidden') });
+    btn.setAttribute('aria-expanded',open); btn.textContent=open?'SHOW LESS':'SHOW ALL';
+  };
+  set(false);
+  btn.onclick=()=>{ const open=btn.getAttribute('aria-expanded')!='true'; set(open); if(!open) document.getElementById('shows').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
 }
 // date and city columns share one width (the widest of any row), so every show name sits on the same center line
 function fitShowSides(){
-  const list=document.getElementById('list'), r=document.createRange(); let w=0;
+  const list=document.getElementById('list'), r=document.createRange(); let w=parseFloat(list.style.getPropertyValue('--side'))||0; // keeps the width of rows hidden by Show all
   list.querySelectorAll('.row .d,.row .c').forEach(el=>{ r.selectNodeContents(el); w=Math.max(w,r.getBoundingClientRect().width) });
   if(w) list.style.setProperty('--side',Math.ceil(w)+'px');
 }
