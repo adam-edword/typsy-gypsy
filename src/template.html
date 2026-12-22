@@ -150,7 +150,8 @@ nav .home{font-size:.9em}
 .foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,5vw,72px);padding-top:18px;border-top:1px solid #ffffff1f;font-size:14px;color:#ffffff80}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .foot-base a{color:inherit;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}.foot-base a:hover,.foot-base a:focus-visible{color:#fff;text-decoration-color:currentColor}.foot-base a:focus-visible{outline:2px solid #00ecae;outline-offset:3px;border-radius:2px}
-@media(max-width:600px){.foot-base{flex-direction:column;gap:6px}}
+.credits{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}.foot-base a.ps{white-space:nowrap}.ps-mark{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.3em}
+@media(max-width:600px){.foot-base{flex-direction:column;gap:6px}.credits{flex-direction:column;align-items:flex-start}.credit-sep{display:none}}
 /* content blocks added from Pages CMS */
 .tblock{max-width:none}
 .ptext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center;margin-top:96px}
