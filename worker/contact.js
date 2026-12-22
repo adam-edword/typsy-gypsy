@@ -1,8 +1,5 @@
-// Cloudflare Pages Function: the booking form posts here, and it emails the booking inbox through Resend.
-// Settings in Cloudflare (Pages > Settings > Variables and secrets):
-//   RESEND_API_KEY  (secret)   your Resend API key
-//   FROM_EMAIL                 e.g. Typsy Gypsy Website <website@typsygypsyband.com> (domain verified in Resend)
-//   TO_EMAIL                   where bookings go, e.g. typsygypsybooking@gmail.com
+// The booking form posts to /api/contact, and this emails the booking inbox through Resend.
+// FROM_EMAIL and TO_EMAIL are set in wrangler.jsonc; RESEND_API_KEY is a secret set in the Cloudflare dashboard.
 const TYPES = { wedding: 'Wedding', private: 'Private event', festival: 'Festival', public: 'Public event', other: 'Other' };
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 

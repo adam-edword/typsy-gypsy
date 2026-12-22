@@ -5,9 +5,14 @@
   "scripts": {
     "build": "node build.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "js-yaml": "^4.1.0",
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
   }
 }

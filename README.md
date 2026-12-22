@@ -2,35 +2,37 @@
 
 The site for typsygypsyband.com. It's one page built from the files in `content/` and the photos in `media/`.
 
-- **Text, photos and page sections:** edited in Pages CMS (https://app.pagescms.org). Saving there commits to this repo, and Cloudflare rebuilds the site in about a minute.
+- **Text, photos and page sections:** edited in Pages CMS (https://app.pagescms.org). Saving there commits to this repo, and Cloudflare rebuilds the site in a minute or two.
 - **Shows, show notes and the set list:** stay in the "Typsy Gypsy Calendar 2026" Google Sheet. The site reads them live, so no rebuild is needed.
 
-## Hosting on Cloudflare Pages
+## Hosting on Cloudflare (Workers)
 
-Workers & Pages > Create > Pages > Connect to Git, pick this repo, then:
+The site runs as a Cloudflare Worker: `dist/` is served as static files, and `worker/` handles the booking form at `/api/contact`. Settings live in `wrangler.jsonc`.
+
+Workers & Pages > Create application > From Git repository > Continue with GitHub, pick this repo, then:
 
 | Setting | Value |
 |---|---|
-| Framework preset | None |
+| Project name | `typsy-gypsy` (must match `name` in wrangler.jsonc) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variable | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` |
+| Path / root directory | leave blank |
 
-The `functions/` folder is picked up on its own and runs the booking form at `/api/contact`.
+No build variables are needed: `.node-version` sets Node 22. Every push to `main` (including Pages CMS saves) rebuilds and deploys.
 
 ### Booking form email
 
-The form emails through Resend (free tier). In Resend, verify the domain typsygypsyband.com (it gives DNS records to add at GoDaddy) and make an API key. Then in Cloudflare, Pages project > Settings > Variables and secrets, add:
-
-- `RESEND_API_KEY` (as a secret)
-- `FROM_EMAIL` = `Typsy Gypsy Website <website@typsygypsyband.com>`
-- `TO_EMAIL` = `typsygypsybooking@gmail.com`
-
-Redeploy after adding them. Until they're set, the form tells visitors to email the band instead.
+The form emails through Resend (free tier). `FROM_EMAIL` and `TO_EMAIL` are already set in `wrangler.jsonc`. In Resend, verify the domain typsygypsyband.com and make an API key. Then in Cloudflare, open the Worker > Settings > Variables and secrets and add `RESEND_API_KEY` as a **Secret**. Until it's set, the form tells visitors to email the band instead.
 
 ### Domain
 
-Pages project > Custom domains > add `typsygypsyband.com` and `www.typsygypsyband.com`, and add the records it shows at GoDaddy.
+A Worker custom domain needs the domain's DNS on Cloudflare, so the domain stays registered at GoDaddy but its nameservers move:
+
+1. Cloudflare dashboard > Add a domain > `typsygypsyband.com`, Free plan. Cloudflare copies the existing DNS records; check that any email (MX) records came over.
+2. At GoDaddy, change the domain's nameservers to the two Cloudflare gives you, and wait for Cloudflare to show the domain as active.
+3. Worker > Settings > Domains & Routes > Add > Custom domain: `typsygypsyband.com`, then again for `www.typsygypsyband.com`. Remove any old A or CNAME records for those names first if Cloudflare says they conflict.
+4. Add Resend's DNS records in Cloudflare's DNS page (not GoDaddy).
 
 ## Editing in Pages CMS
 
@@ -43,5 +45,5 @@ Event pages and the home page have a **Sections** list. Sections can be added, r
 ```
 npm install
 npm run build
-npx serve dist
+npx wrangler dev   # site and booking form at http://localhost:8787
 ```
