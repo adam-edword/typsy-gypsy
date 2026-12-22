@@ -21,6 +21,7 @@ const paras = s => String(s ?? '').trim().split(/\n\s*\n/).filter(Boolean);
 const tel = s => 'tel:' + String(s).replace(/[^\d+]/g, '');
 // links from the CMS: site sections (#contact), site paths (/x), https, mailto and tel only; anything else is dropped
 const safeLink = u => { u = String(u ?? '').trim(); return /^(#[\w-]*|\/(?!\/)\S*|https:\/\/\S+|mailto:\S+|tel:[\d+()\s.-]+)$/i.test(u) ? u : ''; };
+const merchLink = site => { const u = String(site.socials?.merch ?? '').trim(); return /^https:\/\/\S+$/i.test(u) ? u : ''; };
 const ext = u => /^https:/i.test(u) ? ' target="_blank" rel="noopener"' : '';
 
 // ---------- photos ----------
@@ -202,7 +203,7 @@ const footer = s => `<footer class="foot" id="foot">
       <a class="btn" href="#contact">BOOK US</a>
     </div>
     <div class="foot-cols">
-      <div role="navigation" aria-label="Footer" data-r style="--d:.08s"><a href="#top">Home</a><a href="#events">Events</a><a href="#weddings">Weddings</a><a href="#private-events">Private events</a><a href="#festivals">Festivals</a><a href="#public-events">Public events</a><a href="#set-list">Set list</a><a href="#contact">Contact</a></div>
+      <div role="navigation" aria-label="Footer" data-r style="--d:.08s"><a href="#top">Home</a><a href="#events">Events</a><a href="#weddings">Weddings</a><a href="#private-events">Private events</a><a href="#festivals">Festivals</a><a href="#public-events">Public events</a><a href="#set-list">Set list</a>${merchLink(s) ? `<a href="${esc(merchLink(s))}" target="_blank" rel="noopener">Merch</a>` : ''}<a href="#contact">Contact</a></div>
       <div data-r style="--d:.16s"><img class="foot-logo" src="img/logo-240.webp" width="223" height="256" alt="Typsy Gypsy crystal ball logo" loading="lazy"><p class="who">${esc(s.booking.name)}</p><p>${esc(s.booking.title)}</p><a href="${tel(s.booking.phone)}">${esc(s.booking.phone)}</a><a href="mailto:${esc(s.booking.email)}">${esc(s.booking.email)}</a></div>
       <div data-r style="--d:.24s"><a href="${esc(s.socials.instagram)}">Instagram</a><a href="${esc(s.socials.facebook)}">Facebook</a></div>
     </div>
@@ -239,7 +240,8 @@ const jsArr = a => '[\n' + a.map(x => '  ' + JSON.stringify(x).replace(/</g, '\\
 const h = home.hero || {}, heroLink = safeLink(h.link), tagline = String(h.tagline ?? '').trim();
 const heroText = (tagline ? `<p data-r style="--d:.7s">${esc(tagline)}</p>\n    ` : '')
   + (heroLink && String(h.button ?? '').trim() ? `<a class="btn" href="${esc(heroLink)}"${ext(heroLink)} data-r style="--d:.85s">${esc(String(h.button).trim())}</a>` : '');
-const vars = { hero_text: heroText, description: esc(tagline || 'Typsy Gypsy, a live cover band.'), 'hero.src': hero?.src || '', 'hero.alt': esc(site.hero_still?.alt),
+const merch = merchLink(site);
+const vars = { merch_nav: merch ? `<a href="${esc(merch)}" target="_blank" rel="noopener">merch</a>` : '', hero_text: heroText, description: esc(tagline || 'Typsy Gypsy, a live cover band.'), 'hero.src': hero?.src || '', 'hero.alt': esc(site.hero_still?.alt),
   instagram: esc(site.socials.instagram), facebook: esc(site.socials.facebook), band_title: esc(home.band_title), email: esc(site.booking.email) };
 html = html
   .replace(/<!--@view:([\w-]+)-->/g, (_, v) => views[v])

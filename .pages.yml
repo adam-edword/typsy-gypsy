@@ -144,6 +144,7 @@ content:
         fields:
           - { name: instagram, type: string, label: Instagram link }
           - { name: facebook, type: string, label: Facebook link }
+          - { name: merch, type: string, label: Merch store link, description: "Shows as merch in the menu and footer, opening in a new tab. Must start with https://. Leave it empty to hide it." }
       - name: footer
         label: Footer
         type: object
