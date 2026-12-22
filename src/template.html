@@ -854,10 +854,11 @@ function grainTile(base, strength, size=256){
     clips.addEventListener('keydown',e=>{ if(e.target===clips&&(e.key=='ArrowLeft'||e.key=='ArrowRight')){ e.preventDefault(); go(cur+(e.key=='ArrowRight'?1:-1)) } });
     // play and fullscreen events don't bubble, so listen in the capture phase; a clip that starts off-centre slides to the middle
     clips.addEventListener('play',e=>{ pauseClips(e.target); resetYT(); const i=figs.indexOf(e.target.closest('figure')); if(i!==cur) go(i) },true);
-    let x0=null,l0=0;
-    clips.addEventListener('pointerdown',e=>{ if(e.pointerType!='mouse'||e.button||e.target.closest('figure.on')) return; x0=e.clientX; l0=clips.scrollLeft; clips.classList.add('drag'); clips.setPointerCapture(e.pointerId) });
+    let x0=null,l0=0,f0=null;
+    clips.addEventListener('pointerdown',e=>{ if(e.pointerType!='mouse'||e.button||e.target.closest('figure.on')) return; x0=e.clientX; l0=clips.scrollLeft; f0=e.target.closest('figure'); clips.classList.add('drag'); clips.setPointerCapture(e.pointerId) });
     clips.addEventListener('pointermove',e=>{ if(x0!=null){ clips.scrollLeft=l0-(e.clientX-x0) } });
-    const end=()=>{ if(x0==null) return; x0=null; clips.classList.remove('drag'); go(nearest()) };
+    // a click (no drag) on a side clip brings that clip to the middle; pointer capture would otherwise swallow it
+    const end=()=>{ if(x0==null) return; x0=null; clips.classList.remove('drag'); go(f0&&Math.abs(clips.scrollLeft-l0)<6?figs.indexOf(f0):nearest()) };
     clips.addEventListener('pointerup',end); clips.addEventListener('pointercancel',end);
     go(0,'auto'); mark();
   }
