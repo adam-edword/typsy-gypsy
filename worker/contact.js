@@ -7,6 +7,8 @@ export async function onRequestPost({ request, env }) {
   const no = (status) => Response.json({ ok: false }, { status });
   let d;
   try { d = await request.json(); } catch { return no(400); }
+  // Honeypot: people never see the "website" field, bots fill it. Pretend it sent so they don't retry.
+  if (clip(d.website, 200)) return Response.json({ ok: true });
   const name = clip(d.name, 120), email = clip(d.email, 200), phone = clip(d.phone, 40);
   const type = TYPES[d.type] || 'Not picked', message = clip(d.message, 5000);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, '').length < 7) return no(400);

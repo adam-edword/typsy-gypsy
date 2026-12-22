@@ -166,6 +166,7 @@ const contactPage = (c, s) => `<div id="v-contact" class="view" hidden>
     <div>
     <h2 class="hsub" data-r>${inline(c.form_heading)}</h2>
     <form id="bookForm" novalidate data-r>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
       <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
       <label class="wide">Phone<input id="f-phone" name="phone" type="tel" required autocomplete="tel"></label>
