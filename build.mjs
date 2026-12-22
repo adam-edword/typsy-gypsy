@@ -32,6 +32,7 @@ const SPOTS = {
   card:   { long: 1200, focusBox: [4, 3] },
   photo:  { long: 1272 },
   slide:  { long: 1272 },
+  poster: { long: 960 },
   member: { square: 640 },
 };
 const done = new Map();
@@ -233,6 +234,25 @@ for (const s of home.photos || []) { const p = await photo(s.photo, 'slide'); if
 
 const views = { events: await eventsPage(events), contact: contactPage(contact, site) };
 for (const id of PAGES) views[id] = await eventPage(id, await read(`content/pages/${id}.yml`));
+// watch section: YouTube ids from any normal link; clips are copied as they are, so they must already be web-sized MP4s
+const ytId = u => (String(u ?? '').trim().match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/) || [])[1] || '';
+const MAX_ASSET = 25 * 1024 * 1024; // Cloudflare's per-file limit; one bigger file would fail the whole deploy
+const wv = home.watch || {}, watch = { youtube: [], clips: [], press: [] };
+for (const y of wv.youtube || []) { const id = ytId(y.link); if (id) watch.youtube.push({ id, title: String(y.title ?? '').trim(), length: String(y.length ?? '').trim() }); else if (y.link) console.warn(`watch: skipped a YouTube link that isn't a video address: ${y.link}`); }
+await fs.mkdir(path.join(OUT, 'video'), { recursive: true });
+for (const c of wv.clips || []) {
+  if (!c.video) continue;
+  const file = path.join(ROOT, String(c.video).replace(/^\/+/, ''));
+  if (!/\.mp4$/i.test(file)) { console.warn(`watch: skipped ${c.video}, only MP4 plays everywhere`); continue; }
+  const size = (await fs.stat(file).catch(() => null))?.size;
+  if (!size) { console.warn(`watch: skipped ${c.video}, file not found`); continue; }
+  if (size >= MAX_ASSET) { console.warn(`watch: skipped ${c.video}, ${(size / 1048576).toFixed(1)}MB is over the 25MB limit`); continue; }
+  const name = path.basename(file).replace(/[^\w.-]+/g, '-');
+  await fs.copyFile(file, path.join(OUT, 'video', name));
+  const p = await photo(c.poster, 'poster');
+  watch.clips.push({ src: `video/${name}`, poster: p ? p.src : '', label: String(c.description ?? '').trim() });
+}
+for (const r of wv.press || []) { const u = String(r.link ?? '').trim(); if (/^https:\/\/\S+$/i.test(u) && r.label) watch.press.push({ label: String(r.label).trim(), url: u }); }
 const homeBlocks = (home.sections || []).length ? `<div class="page blocks">\n${await sections(home.sections)}\n</div>` : '';
 
 // data dropped into the page script; < is escaped so text can't close the script tag
@@ -242,13 +262,14 @@ const heroText = (tagline ? `<p data-r style="--d:.7s">${esc(tagline)}</p>\n    
   + (heroLink && String(h.button ?? '').trim() ? `<a class="btn" href="${esc(heroLink)}"${ext(heroLink)} data-r style="--d:.85s">${esc(String(h.button).trim())}</a>` : '');
 const merch = merchLink(site);
 const vars = { merch_nav: merch ? `<a href="${esc(merch)}" target="_blank" rel="noopener">merch</a>` : '', hero_text: heroText, description: esc(tagline || 'Typsy Gypsy, a live cover band.'), 'hero.src': hero?.src || '', 'hero.alt': esc(site.hero_still?.alt),
-  instagram: esc(site.socials.instagram), facebook: esc(site.socials.facebook), band_title: esc(home.band_title), email: esc(site.booking.email) };
+  instagram: esc(site.socials.instagram), facebook: esc(site.socials.facebook), band_title: esc(home.band_title), watch_title: esc(wv.title || 'WATCH'), email: esc(site.booking.email) };
 html = html
   .replace(/<!--@view:([\w-]+)-->/g, (_, v) => views[v])
   .replace('<!--@footer-->', footer(site))
   .replace('<!--@home-sections-->', homeBlocks)
   .replace('/*@MEMBERS*/', () => jsArr(members))
   .replace('/*@SLIDES*/', () => jsArr(slides))
+  .replace('/*@WATCH*/', () => JSON.stringify(watch).replace(/</g, '\\u003c'))
   .replace(/\{\{([\w.]+)\}\}/g, (_, k) => vars[k] ?? '');
 if (/<!--@|\{\{/.test(html)) throw new Error('unfilled placeholder in template');
 await fs.writeFile(path.join(OUT, 'index.html'), html);
