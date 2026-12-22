@@ -622,7 +622,7 @@ function renderShows(shows){
 // homepage shows: the next 6 in full, a 7th faded out, and Show all opens the rest in place
 function clampShows(){
   const LIMIT=6, list=document.getElementById('list'), wrap=document.getElementById('showsMore'), btn=wrap.querySelector('button');
-  const rows=[...list.querySelectorAll('.row')];
+  const rows=[...list.querySelectorAll('.row')], extra=rows.slice(LIMIT+1), peekRow=rows[LIMIT];
   wrap.hidden = rows.length<=LIMIT;
   if (wrap.hidden) return;
   const set=open=>{
@@ -630,7 +630,26 @@ function clampShows(){
     btn.setAttribute('aria-expanded',open); btn.textContent=open?'SHOW LESS':'SHOW ALL';
   };
   set(false);
-  btn.onclick=()=>{ const open=btn.getAttribute('aria-expanded')!='true'; set(open); if(!open) document.getElementById('shows').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
+  // open: height eases down, the 7th row's fade lifts, the rest rise in with a small stagger; close plays it back
+  let running=[], settle=null;
+  const stop=()=>{ running.forEach(a=>a.cancel()); running=[]; if(settle){ const s=settle; settle=null; s() } };
+  btn.onclick=()=>{
+    stop();
+    const open=btn.getAttribute('aria-expanded')!='true';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ set(open); return }
+    const ease=getComputedStyle(document.documentElement).getPropertyValue('--ease').trim()||'ease-out', D=480;
+    rows.forEach(r=>r.classList.add('in')); // rows skip their scroll reveal, this animation shows them
+    const from=list.offsetHeight; set(!open); const closed=open?from:list.offsetHeight; set(true); const full=list.offsetHeight;
+    const go=(el,kf,o)=>{ const a=el.animate(kf,{duration:D,easing:ease,fill:'both',...o}); running.push(a); return a };
+    list.style.overflow='hidden';
+    const h=go(list,[{height:(open?closed:full)+'px'},{height:(open?full:closed)+'px'}]);
+    go(peekRow,[{opacity:open?.45:1},{opacity:open?1:.45}]);
+    extra.forEach((r,i)=>go(r,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{delay:(open?i:extra.length-1-i)*40,duration:D*.8,direction:open?'normal':'reverse'}));
+    if (!open){ set(true); peekRow.classList.add('peek'); btn.setAttribute('aria-expanded',false); btn.textContent='SHOW ALL';
+      const top=list.getBoundingClientRect().top; if(top<0) scrollBy({top:-Math.min(full-closed,-top),behavior:'smooth'}) } // keep the visitor near the list as it shrinks
+    settle=()=>{ list.style.overflow=''; running.forEach(a=>a.cancel()); running=[]; set(open) };
+    h.onfinish=()=>{ if(settle){ const s=settle; settle=null; s() } };
+  };
 }
 // date and city columns share one width (the widest of any row), so every show name sits on the same center line
 function fitShowSides(){
