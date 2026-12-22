@@ -2,6 +2,31 @@ hero:
   tagline: Your new favorite cover band. We bring the rock, you bring the Typsy.
   button: BOOK US
   link: '#contact'
+watch:
+  title: WATCH
+  youtube:
+    - link: https://www.youtube.com/watch?v=NlpB8m0XJbU
+      title: Rebel Yell, live at Stadium View
+      length: '3:11'
+    - link: https://www.youtube.com/watch?v=Ehmm8nBB6Xk
+      title: Ain't Talkin' 'Bout Love, live at the Nut Haus
+      length: '2:14'
+  clips:
+    - video: /media/watch-1.mp4
+      poster: /media/watch-1.jpg
+    - video: /media/watch-2.mp4
+      poster: /media/watch-2.jpg
+    - video: /media/watch-3.mp4
+      poster: /media/watch-3.jpg
+    - video: /media/watch-4.mp4
+      poster: /media/watch-4.jpg
+    - video: /media/watch-5.mp4
+      poster: /media/watch-5.jpg
+  press:
+    - label: Local 5 Live interview on WFRV
+      link: https://www.wfrv.com/local5live/from-classic-hits-to-original-songs-typsy-gypsy-rocks-the-fox-cities/
+    - label: Wisconsin Entertainer recap of a night at Thirst
+      link: https://www.wisconsinentertainer.com/typsy-gypsy-band-thirst-bar/
 band_title: MEET THE BAND
 members:
   - name: Paul Karrmann

@@ -4,8 +4,8 @@
 media:
   input: media
   output: /media
-  categories: [image]
-  maxsize: 20MB
+  categories: [image, video]
+  maxsize: 24MB # the host refuses any single file over 25MB
 
 components:
   photo:
@@ -169,6 +169,42 @@ content:
             type: string
             default: "#contact"
             description: "A page on this site, like #contact, #weddings or #set-list. Or a full address starting with https://, mailto: or tel:. Anything else hides the button."
+      - name: watch
+        label: Videos (under the shows)
+        type: object
+        description: The whole section hides when it has no YouTube videos and no clips.
+        fields:
+          - { name: title, type: string, label: Heading, default: WATCH }
+          - name: youtube
+            label: YouTube videos (big, up top)
+            type: object
+            list: true
+            description: Drag to reorder. Two sit side by side on a computer and stack on a phone.
+            fields:
+              - { name: link, type: string, label: YouTube link, description: "Paste the video's address, like https://www.youtube.com/watch?v=... or https://youtu.be/... The video has to allow embedding on YouTube." }
+              - { name: title, type: string, label: Title under the video }
+              - { name: length, type: string, label: Length (optional), description: "Like 3:11." }
+          - name: clips
+            label: Short clips (swipe row)
+            type: object
+            list: true
+            description: Drag to reorder. Best with 4 or 5 vertical phone clips of 10 to 20 seconds.
+            fields:
+              - name: video
+                label: Video
+                type: file
+                description: "MP4 only, under 24MB. A phone video straight off the camera is usually too big (and iPhone .mov files won't play in Chrome), so trim it and export or convert it to MP4 first, or put it on YouTube and add it above."
+                options:
+                  extensions: [mp4]
+              - { name: poster, component: photo, label: Still shown before it plays, description: "A frame from the clip. JPG, PNG or WebP." }
+              - { name: description, type: string, label: Description (optional), description: "For screen readers, like: Crowd singing along at the Nut Haus." }
+          - name: press
+            label: Press links (small text links under the videos)
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string, label: Link words }
+              - { name: link, type: string, label: Link, description: Full address starting with https:// }
       - { name: band_title, type: string, label: Band heading }
       - name: members
         label: Band members
