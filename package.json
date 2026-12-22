@@ -1,0 +1,13 @@
+{
+  "name": "typsy-gypsy-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.35.0"
+  }
+}

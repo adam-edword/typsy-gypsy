@@ -1,0 +1,299 @@
+# Pages CMS setup for the Typsy Gypsy site (https://pagescms.org/docs/configuration/)
+# Shows, show notes and the set list are NOT here: they stay in the Google Sheet.
+
+media:
+  input: media
+  output: /media
+  categories: [image]
+  maxsize: 20MB
+
+components:
+  photo:
+    type: image
+    description: JPG, PNG or WebP, any size. The site resizes and crops it when it rebuilds.
+    options:
+      extensions: [jpg, jpeg, png, webp]
+  focus:
+    type: string
+    label: Photo focus
+    default: auto
+    description: "Which part of the photo to keep when it's cropped: auto, center, top, bottom, left, right, or a spot like 40% 60%."
+  text:
+    type: text
+    description: "Leave a blank line between paragraphs. To add a link, write [the words](https://the-link)."
+
+  sections:
+    type: block
+    label: Sections
+    list: true
+    blockKey: type
+    description: Add, remove or drag to reorder the sections on this page.
+    blocks:
+      - name: text
+        label: Text
+        fields:
+          - { name: title, type: string, label: Heading (optional) }
+          - { name: text, component: text, label: Text }
+      - name: photo_text
+        label: Photo + text
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description, description: A few words on what's in the photo, for screen readers. }
+          - { name: side, type: select, label: Photo side, default: left, options: { values: [left, right] } }
+          - { name: title, type: string, label: Heading (optional) }
+          - { name: text, component: text, label: Text }
+      - name: photo_row
+        label: Photo row
+        fields:
+          - { name: shape, type: select, label: Photo shape, default: portrait, options: { values: [{ value: portrait, label: Tall }, { value: landscape, label: Wide }] } }
+          - name: photos
+            label: Photos
+            type: object
+            list: { min: 1, max: 4 }
+            fields:
+              - { name: photo, component: photo, label: Photo }
+              - { name: alt, type: string, label: Photo description }
+      - name: faq
+        label: FAQ
+        fields:
+          - { name: title, type: string, label: Heading, default: FAQ }
+          - { name: note, component: text, label: Line under the heading (optional) }
+          - name: questions
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: question, type: string, label: Question }
+              - { name: answer, component: text, label: Answer }
+      - name: button_banner
+        label: Button banner
+        fields:
+          - { name: title, type: string, label: Heading, default: Contact Us }
+          - { name: line, type: string, label: Line under the heading (optional) }
+          - { name: small_print, type: text, label: Small print (optional) }
+          - { name: button, type: string, label: Button words, default: BOOK US }
+          - name: link
+            label: Button goes to
+            type: select
+            default: "#contact"
+            options:
+              values:
+                - { value: "#contact", label: Contact form }
+                - { value: "#events", label: Events }
+                - { value: "#weddings", label: Weddings }
+                - { value: "#private-events", label: Private events }
+                - { value: "#festivals", label: Festivals }
+                - { value: "#public-events", label: Public events }
+                - { value: "#set-list", label: Set list }
+      - name: packages
+        label: Package cards
+        fields:
+          - { name: title, type: string, label: Heading }
+          - name: packages
+            label: Packages
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string, label: Name (optional), description: e.g. The Headliner }
+              - { name: length, type: string, label: Length (optional), description: e.g. 4 Hours. Shown big. }
+              - { name: price, type: string, label: Price, description: e.g. $2,400 or Custom quote }
+              - { name: description, type: text, label: Description }
+              - { name: highlight, type: boolean, label: Highlight this one }
+      - name: tiles
+        label: Small tiles (add-ons)
+        fields:
+          - { name: title, type: string, label: Heading }
+          - name: tiles
+            label: Tiles
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string, label: Name }
+              - { name: price, type: string, label: Price (optional) }
+              - { name: text, component: text, label: Text }
+              - { name: wide, type: boolean, label: Extra wide (for long text) }
+      - name: list
+        label: Bullet list
+        fields:
+          - { name: title, type: string, label: Heading }
+          - { name: items, type: string, label: Items, list: true }
+
+content:
+  - name: site
+    label: Site info
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: tagline, type: text, label: Tagline under TYPSY GYPSY }
+      - name: hero_still
+        label: Home photo (shows if the video can't play)
+        type: object
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description }
+      - name: booking
+        label: Booking contact
+        type: object
+        fields:
+          - { name: name, type: string, label: Name }
+          - { name: title, type: string, label: Title }
+          - { name: phone, type: string, label: Phone }
+          - { name: email, type: string, label: Email }
+      - name: socials
+        label: Social links
+        type: object
+        fields:
+          - { name: instagram, type: string, label: Instagram link }
+          - { name: facebook, type: string, label: Facebook link }
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: line, type: string, label: Big line by the Book Us button }
+          - { name: slogan, type: string, label: Bottom-right slogan }
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.yml
+    fields:
+      - { name: band_title, type: string, label: Band heading }
+      - name: members
+        label: Band members
+        type: object
+        list: true
+        description: Drag to reorder. Photos are cropped square automatically.
+        fields:
+          - { name: name, type: string, label: Name }
+          - { name: role, type: text, label: Role, description: Put each part on its own line, e.g. Lead Guitar then Vocals. }
+          - { name: photo, component: photo, label: Photo }
+      - name: photos
+        label: Photo carousel
+        type: object
+        list: true
+        description: Drag to reorder.
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description }
+      - name: sections
+        component: sections
+        description: Extra sections shown under the set list.
+
+  - name: events
+    label: Events page
+    type: file
+    path: content/events.yml
+    fields:
+      - { name: title, type: string, label: Headline }
+      - name: cards
+        label: Event cards
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, label: Title }
+          - { name: line, type: string, label: Line under the title }
+          - name: page
+            label: Opens
+            type: select
+            options:
+              values:
+                - { value: weddings, label: Weddings }
+                - { value: private-events, label: Private events }
+                - { value: festivals, label: Festivals }
+                - { value: public-events, label: Public events }
+          - { name: photo, component: photo, label: Photo }
+          - { name: focus, component: focus }
+
+  - name: weddings
+    label: Weddings
+    type: file
+    path: content/pages/weddings.yml
+    fields:
+      - { name: title, type: string, label: Big headline on the photo }
+      - name: header
+        label: Header photo
+        type: object
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description }
+          - { name: focus, component: focus }
+      - name: intro
+        label: Intro
+        type: object
+        fields:
+          - { name: big_line, type: text, label: Big line on the left }
+          - { name: text, component: text, label: Paragraphs on the right }
+      - { name: booking_type, type: string, hidden: true }
+      - { name: sections, component: sections }
+  - name: private-events
+    label: Private events
+    type: file
+    path: content/pages/private-events.yml
+    fields:
+      - { name: title, type: string, label: Big headline on the photo }
+      - name: header
+        label: Header photo
+        type: object
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description }
+          - { name: focus, component: focus }
+      - name: intro
+        label: Intro
+        type: object
+        fields:
+          - { name: big_line, type: text, label: Big line on the left }
+          - { name: text, component: text, label: Paragraphs on the right }
+      - { name: booking_type, type: string, hidden: true }
+      - { name: sections, component: sections }
+  - name: festivals
+    label: Festivals
+    type: file
+    path: content/pages/festivals.yml
+    fields:
+      - { name: title, type: string, label: Big headline on the photo }
+      - name: header
+        label: Header photo
+        type: object
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description }
+          - { name: focus, component: focus }
+      - name: intro
+        label: Intro
+        type: object
+        fields:
+          - { name: big_line, type: text, label: Big line on the left }
+          - { name: text, component: text, label: Paragraphs on the right }
+      - { name: booking_type, type: string, hidden: true }
+      - { name: sections, component: sections }
+  - name: public-events
+    label: Public events
+    type: file
+    path: content/pages/public-events.yml
+    fields:
+      - { name: title, type: string, label: Big headline on the photo }
+      - name: header
+        label: Header photo
+        type: object
+        fields:
+          - { name: photo, component: photo, label: Photo }
+          - { name: alt, type: string, label: Photo description }
+          - { name: focus, component: focus }
+      - name: intro
+        label: Intro
+        type: object
+        fields:
+          - { name: big_line, type: text, label: Big line on the left }
+          - { name: text, component: text, label: Paragraphs on the right }
+      - { name: booking_type, type: string, hidden: true }
+      - { name: sections, component: sections }
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: content/contact.yml
+    fields:
+      - { name: title, type: string, label: Headline }
+      - { name: info_heading, type: string, label: Contact info heading }
+      - { name: form_heading, type: string, label: Form heading }

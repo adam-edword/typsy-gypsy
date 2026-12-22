@@ -1,0 +1,59 @@
+title: Wanna get Typsy at your event?
+header:
+  photo: /media/strip-left.jpg
+  alt: Typsy Gypsy playing to a packed tent
+  focus: center
+intro:
+  big_line: No matter the occasion, we’ll work with you to create a fun, stress free entertainment experience your guests will be talking about long after the last song.
+  text: |-
+    Whether you’re planning a birthday bash, backyard party, corporate event, or anniversary celebration, Typsy Gypsy brings the live music and high energy atmosphere that turns a good party into a great one. With a crowd favorite setlist spanning rock, throwbacks, and feel good party hits, we know how to read the room and keep the energy right where it should be.
+
+    We offer flexible packages for everything from intimate gatherings to full scale celebrations, with options ranging from acoustic setups to full band experiences.
+booking_type: private
+sections:
+- type: packages
+  title: Event Packages
+  packages:
+  - length: 2 Hours
+    price: $1,000
+    description: Perfect for smaller gatherings, backyard parties, and shorter events.
+  - length: 3 Hours
+    price: $1,500
+    description: Our most popular private event length, great for most parties and celebrations.
+  - length: 4 Hours
+    price: $2,000
+    description: Ideal for full evening events where you want a packed dance floor from start to finish.
+  - length: 5 Hours
+    price: Contact us for a quote
+    description: All night party energy for big celebrations and late-night crowds.
+- type: photo_row
+  shape: portrait
+  photos:
+  - photo: /media/priv-a.jpg
+    alt: Two guitarists going for it under a party tent
+  - photo: /media/priv-b.jpg
+    alt: Playing bass at a backyard party
+- type: list
+  title: 'Every Private Event Includes:'
+  items:
+  - Full live band performance
+  - Professional sound system
+  - Dance floor lighting
+  - Music during breaks (optional)
+  - Song requests (within reason, and given an adequate amount of time to learn)
+  - Crowd interaction and flexible setlists
+- type: tiles
+  title: Optional Add Ons/Other Information
+  tiles:
+  - name: Travel
+    text: Included in costs up to 60 miles from Appleton area. Custom quotes available for farther events.
+  - name: Acoustic Duo
+    text: Available upon request
+  - name: Extra time
+    text: If the party’s still going, we can keep it rolling! Additional time may be available and is billed in 30 minute increments beyond your booked time frame.
+- type: button_banner
+  title: Contact Us
+  line: Ready to hear more?
+  small_print: A contract signed by both parties is available upon request and is required to be filled out before booking. We appreciate your understanding!
+  button: BOOK US
+  link: '#contact'

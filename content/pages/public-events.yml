@@ -1,0 +1,58 @@
+title: Want to get Typsy at your venue?
+header:
+  photo: /media/pub-hero.jpg
+  alt: Typsy Gypsy playing a bar show
+  focus: center
+intro:
+  big_line: Bars, restaurants, and breweries. If there’s a crowd, we’re in.
+  text: |-
+    Typsy Gypsy plays bars, restaurants, and breweries throughout Wisconsin. Our crowd favorite setlist spans rock, throwbacks, and feel good party hits, and we know how to read the room and keep the energy up all night.
+
+    Every show is quoted based on the date, location, and how long you want us to play.
+booking_type: public
+sections:
+- type: packages
+  title: Bar & Restaurant Gigs
+  packages:
+  - name: Bars
+    price: Custom quote
+    description: Live music for your weekend crowd, with music during breaks.
+  - name: Restaurants & Breweries
+    price: Custom quote
+    description: A full band night, or an acoustic duo for a more laid back room.
+  - name: Recurring Nights
+    price: Custom quote
+    description: Want us back on a regular basis? Ask about booking multiple dates.
+- type: photo_row
+  shape: portrait
+  photos:
+  - photo: /media/pub-a.jpg
+    alt: The band playing a brick-walled venue
+  - photo: /media/pub-b.jpg
+    alt: Singing and playing guitar at a bar show
+- type: tiles
+  title: Add-Ons
+  tiles:
+  - name: Travel
+    text: Included in costs up to 60 miles from Appleton area. Custom quotes available for farther events.
+  - name: Acoustic Duo
+    text: Available upon request
+  - name: Extra time
+    text: If the party’s still going, we can keep it rolling! Additional time may be available and is billed in 30 minute increments beyond your booked time frame.
+- type: faq
+  title: FAQ
+  questions:
+  - question: Do you bring your own sound?
+    answer: Yes, we bring a professional sound system and basic lighting. If your stage already has sound and lights, we’re happy to use them.
+  - question: Do you take song requests?
+    answer: Yes! We love reading the crowd and keeping the dance floor packed. We welcome requests during the night and will do our best to fit them into the setlist if they match the vibe or if we know the song.
+  - question: What do you need from the venue?
+    answer: We just need a covered performance area, access to power, and enough space for the band and equipment.
+  - question: How far do you travel?
+    answer: We’re based in the Fox Valley area and regularly perform throughout Wisconsin and the Midwest. Travel within 60 miles of Appleton is included, and we’re happy to provide a custom quote for farther locations.
+- type: button_banner
+  title: Contact Us
+  line: Ready to hear more?
+  small_print: A contract signed by both parties is available upon request and is required to be filled out before booking. We appreciate your understanding!
+  button: BOOK US
+  link: '#contact'

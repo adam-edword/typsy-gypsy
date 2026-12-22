@@ -1,0 +1,87 @@
+title: Want to get Typsy at your wedding?
+header:
+  photo: /media/g-wedding.jpg
+  alt: Typsy Gypsy playing a wedding reception
+  focus: center
+intro:
+  big_line: We would love to get in touch with you
+  text: |-
+    Let’s turn your big day into a packed dance floor and a night no one forgets. With a high energy, crowd favorite setlist, and years of live performance experience, Typsy Gypsy brings the music, personality, and energy that transforms weddings into unforgettable celebrations. From emotional first dances to late night party vibes, we know how to keep the night flowing and the dance floor full.
+
+    We offer flexible, customizable packages to fit everything from intimate receptions to full-scale wedding celebrations. Whether you’re looking for ceremony music, cocktail hour ambiance, or a full band party experience, we’ll help create the perfect soundtrack for your day.
+booking_type: wedding
+sections:
+- type: packages
+  title: Packages
+  packages:
+  - name: The Soundcheck
+    length: 2 Hours
+    price: $1,200
+    description: Short receptions, micro weddings, or budget-friendly bookings.
+  - name: The Opening Act
+    length: 3 Hours
+    price: $1,800
+    description: Most standard receptions.
+  - name: The Headliner
+    length: 4 Hours
+    price: $2,400 (Most Popular)
+    description: Full dance floor experience.
+    highlight: true
+  - name: The Encore
+    length: 5 Hours
+    price: Custom quote
+    description: All-night party weddings. Message for a custom quote.
+- type: tiles
+  title: Add-Ons
+  tiles:
+  - name: Cocktail Hour Duo
+    price: $300 per hour
+    text: Includes a 2-piece acoustic or instrumental set to create the perfect laid-back atmosphere while guests mingle. Available only when booked with a full band reception.
+  - name: Professional MC Service
+    price: $1,000
+    text: 'Let us handle the flow of the evening so you can relax and enjoy your night. Includes announcements like: Grand entrance, first dance & parent dances, dinner release, cake cutting, last call & final dance. We coordinate directly with your planner and photographer to keep everything seamless. The entire day of your wedding is covered by us. We bring all of our PA setups with microphones and will play music throughout your day (first dance, dinner music, etc.) Consider us your DJ for the whole wedding.'
+    wide: true
+  - name: DJ Set (1 Hour)
+    price: $300
+    text: 'Keep the party going after the band wraps! Includes: One hour of a curated DJ set, continuous music during band breaks, and crowd driven song requests. Perfect for late night crowds or venues with extended hours.'
+  - name: Ceremony Music
+    price: $300
+    text: |-
+      Live 2-piece acoustic or instrumental music for your ceremony.
+
+      Includes: Prelude music as guests arrive, processional + recessional, and custom song requests.
+  - name: Extra Band Time
+    price: $350 per 30 minutes
+    text: Extend the party if the dance floor is still packed!
+  - name: Travel
+    text: Free within 60 miles of Appleton, custom quote beyond that
+- type: photo_row
+  shape: landscape
+  photos:
+  - photo: /media/wed-1.jpg
+    alt: Typsy Gypsy playing a wedding
+  - photo: /media/wed-2.jpg
+    alt: Typsy Gypsy at a wedding venue
+- type: faq
+  title: FAQ
+  note: Please reach us at [typsygypsybooking@gmail.com](mailto:typsygypsybooking@gmail.com) if you cannot find an answer to your question.
+  questions:
+  - question: What genres of music does Typsy Gypsy specialize in?
+    answer: We like to play songs based on our crowd, but our favorite and best known for genre is classic rock n' roll. We also play modern music. For weddings, when you hire us, you pick the songs and the vibe that you want. Check out our [setlist](#set-list) on our website to see what songs we already know! (we will learn songs as requested beforehand by wedding party)
+  - question: Do you provide ceremony music?
+    answer: Yes! We offer live acoustic ceremony music as an add on. This can include prelude music as guests arrive, the processional, recessional, and even custom song requests.
+  - question: How far do you travel?
+    answer: We’re based in the Fox Valley area and regularly perform throughout Wisconsin and the Midwest. Travel within 60 miles is included, and we’re happy to provide a custom quote for farther locations. (Stay accommodations for the band may be requested if outside of the travel limits)
+  - question: Can you learn our first dance song?
+    answer: Absolutely. We’re happy to learn your first dance or any meaningful song for your day. Custom song learning is included in select packages or available as an add on.
+  - question: Do you take song requests?
+    answer: Yes! We love reading the crowd and keeping the dance floor packed. We welcome requests during the night and will do our best to fit them into the setlist if they match the vibe or if we know the song.
+  - question: Do you provide sound and lighting?
+    answer: Yes, we bring a professional sound system and basic dance floor lighting to every wedding. Upgraded lighting and enhanced production options are also available if you want a more elevated look.
+  - question: What do you need from the venue?
+    answer: We just need a covered performance area, access to power, and enough space for the band and equipment. For outdoor weddings, protection from weather is required for safety and sound quality.
+- type: button_banner
+  title: Contact Us
+  small_print: A contract signed by both parties is available upon request and is required to be filled out before booking. We appreciate your understanding!
+  button: BOOK US
+  link: '#contact'

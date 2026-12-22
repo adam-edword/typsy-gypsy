@@ -1,0 +1,58 @@
+title: Want Typsy Gypsy at your festival?
+header:
+  photo: /media/festival.jpg
+  alt: Typsy Gypsy playing an outdoor festival stage
+  focus: 40% 62%
+intro:
+  big_line: Main stage or side stage, we’ll keep the crowd moving.
+  text: |-
+    Typsy Gypsy brings a high energy, crowd favorite setlist to town festivals, fairs, and outdoor events. Classic rock n’ roll is what we’re best known for, and we mix in throwbacks and modern hits to keep people dancing.
+
+    Every festival is different, so we quote each show based on the date, location, and how long you want us on stage.
+booking_type: festival
+sections:
+- type: packages
+  title: Festival Bookings
+  packages:
+  - name: Full Band
+    price: Custom quote
+    description: A full live band set built around your schedule and stage times.
+  - name: Acoustic Duo
+    price: Custom quote
+    description: A 2-piece acoustic set for smaller stages, beer gardens, or early slots.
+  - name: Multi-Day
+    price: Custom quote
+    description: Booking more than one day? We’ll put together one quote for the whole weekend.
+- type: photo_row
+  shape: portrait
+  photos:
+  - photo: /media/fest-a.jpg
+    alt: Playing guitar on a big festival stage
+  - photo: /media/fest-b.jpg
+    alt: The crowd dancing at a night festival
+- type: tiles
+  title: What We Need
+  tiles:
+  - name: Covered Stage
+    text: A covered performance area, or a tent, so we’re protected from the weather.
+  - name: Power
+    text: Access to power near the stage.
+  - name: Space
+    text: Enough space for the band and equipment.
+- type: faq
+  title: FAQ
+  questions:
+  - question: What kind of music do you play?
+    answer: Classic rock n’ roll is what we’re best known for, and we also play modern music. Check out our [setlist](#set-list) to see what songs we already know!
+  - question: Do you bring your own sound?
+    answer: Yes, we bring a professional sound system and basic lighting. If your stage already has sound and lights, we’re happy to use them.
+  - question: How far do you travel?
+    answer: We’re based in the Fox Valley area and regularly perform throughout Wisconsin and the Midwest. Travel within 60 miles of Appleton is included, and we’re happy to provide a custom quote for farther locations.
+  - question: What if it rains?
+    answer: We need a covered performance area for safety and sound quality. We’re happy to talk through a backup plan when you book.
+- type: button_banner
+  title: Contact Us
+  line: Ready to hear more?
+  small_print: A contract signed by both parties is available upon request and is required to be filled out before booking. We appreciate your understanding!
+  button: BOOK US
+  link: '#contact'

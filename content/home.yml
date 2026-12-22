@@ -1,0 +1,40 @@
+band_title: MEET THE BAND
+members:
+- name: Paul Karrmann
+  role: |-
+    Lead Vocals
+    Rhythm Guitar
+  photo: /media/band-paul.jpg
+- name: Brady 'Bird' Fulcer
+  role: |-
+    Lead Guitar
+    Vocals
+  photo: /media/band-brady.jpg
+- name: Chase Niemi
+  role: Bass Guitar
+  photo: /media/band-chase.jpg
+- name: Dave Allen
+  role: Drums
+  photo: /media/band-dave.jpg
+photos:
+- photo: /media/c-05.jpg
+  alt: Light beams cutting through the smoke over the band
+- photo: /media/c-11.jpg
+  alt: Playing a red guitar under a tent at dusk
+- photo: /media/c-06.jpg
+  alt: A packed street crowd dancing at night
+- photo: /media/c-02.jpg
+  alt: Singing under blue stage lights
+- photo: /media/c-07.jpg
+  alt: The band hamming it up outside before a set
+- photo: /media/c-03.jpg
+  alt: Drumming under green and blue light
+- photo: /media/c-09.jpg
+  alt: Rocking out under a tent, in black and white
+- photo: /media/c-04.jpg
+  alt: Singing with a red guitar in purple haze
+- photo: /media/c-10.jpg
+  alt: Playing a tent stage at dusk
+- photo: /media/c-08.jpg
+  alt: Hanging out with fans after a show
+sections: []

@@ -1,0 +1,22 @@
+title: Events
+cards:
+- title: Weddings
+  line: Want to get Typsy at your wedding?
+  page: weddings
+  photo: /media/g-wedding.jpg
+  focus: center
+- title: Private Events
+  line: Wanna get Typsy at your event?
+  page: private-events
+  photo: /media/strip-left.jpg
+  focus: center
+- title: Festivals
+  line: Want Typsy Gypsy at your festival?
+  page: festivals
+  photo: /media/festival.jpg
+  focus: 40% 62%
+- title: Public Events
+  line: Want to get Typsy at your venue?
+  page: public-events
+  photo: /media/pub-hero.jpg
+  focus: center
