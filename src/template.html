@@ -66,7 +66,7 @@ nav .home{font-size:.9em}
 .hp-ico{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--cream);background:rgba(13,13,13,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:background .3s,color .3s,scale .3s var(--ease)}
 .heroplay:hover .hp-ico,.heroplay:focus-visible .hp-ico{background:var(--cream);color:#000;scale:1.06}
 .heroplay:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:999px}
-.hp-note{order:-1;max-width:24ch;padding:8px 14px;border-radius:999px;background:rgba(13,13,13,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hp-note{order:-1;white-space:nowrap;padding:8px 14px;border-radius:999px;background:rgba(13,13,13,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .hp-note:empty{display:none}
 .heroplay svg{width:22px;height:22px;fill:currentColor}
 .heroplay .i-pause,.heroplay.on .i-play{display:none}
@@ -373,7 +373,7 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
   .hero-copy{left:20px;right:20px;bottom:32px}
   .heroplay{right:20px;bottom:auto;top:calc(72px + env(safe-area-inset-top))}
   .hp-ico{width:52px;height:52px}
-  .hp-note{font-size:14px;border-radius:18px}
+  .hp-note{font-size:14px;border-radius:18px;white-space:normal;max-width:min(22ch,calc(100vw - 124px))}
   .hero p{max-width:22ch}
   .shows{margin-top:72px;padding-bottom:110px}
   .shows h2,.songs h2{font-size:44px}
