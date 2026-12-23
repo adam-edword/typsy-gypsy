@@ -114,7 +114,7 @@ nav .home{font-size:.9em}
 .ph img{position:absolute;max-width:none;display:block;transform-origin:50% 40%;transition:scale .8s var(--ease),filter .8s}
 @media(hover:hover){.card:hover .ph img{scale:1.06;filter:saturate(1.15)}}
 .card h3{margin:18px 0 8px;font-weight:700;font-size:clamp(20px,1.97vw,28.4px);letter-spacing:-.04em;line-height:.855;text-transform:uppercase}
-.card .mono{opacity:.5;letter-spacing:-.04em;font-size:12px}
+.card .mono{opacity:.65;letter-spacing:-.04em;font-size:12px}
 /* photo carousel: native scroll-snap, swipe on touch, drag with a mouse; side photos bleed off the edges */
 .track{position:relative;display:flex;gap:28px;margin-top:107px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:50%;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;outline:none}
 .track::-webkit-scrollbar{display:none}
@@ -409,7 +409,7 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
   .foot-cols{grid-template-columns:1fr}
   .foot-cols>div:last-child{grid-column:1/-1;flex-direction:row;gap:24px}
 
-  .cards{grid-template-columns:minmax(0,340px);gap:44px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),340px));gap:44px 24px}
   .card h3{font-size:28px}
   .row{grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"v v" "d c";row-gap:6px}
   .row .c{white-space:normal}
@@ -952,8 +952,10 @@ nav.addEventListener('click',e=>{ if(e.target.closest('#navLinks a, .home, .mboo
   const VIEWS=['events','contact','weddings','private-events','festivals','public-events','set-list'];
   let pendingType='', pendingPkg='';
   document.addEventListener('click',e=>{ const a=e.target.closest('[data-type]'); if(a){ pendingType=a.dataset.type; pendingPkg=a.dataset.pkg||'' } });
+  const TITLES={events:'Events',contact:'Contact',weddings:'Weddings','private-events':'Private events',festivals:'Festivals','public-events':'Public events','set-list':'Set list'};
   function route(){
     const h=location.hash.slice(1), v=VIEWS.includes(h)?h:'home';
+    document.title=v=='home'?'Typsy Gypsy':TITLES[v]+' | Typsy Gypsy';
     document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!='v-'+v);
     nav.querySelectorAll('#navLinks a:not(.navbtn)').forEach(a=>a.classList.toggle('on', a.hash=='#'+v || (a.hash=='#events' && /weddings|private|festivals|public/.test(v)) || (a.classList.contains('mhome') && v=='home' && h!='songs')));
     nav.querySelector('.navbtn').classList.toggle('on', v=='contact');
@@ -1011,9 +1013,12 @@ const CONTACT_ENDPOINT = '/api/contact';
     const data=Object.fromEntries(new FormData(f));
     const btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending…';
     const done=ok=>{
+      btn.disabled=false; btn.textContent='Send';
+      // a failed send keeps everything they typed so they can try again
+      if(!ok){ err.textContent="Something went wrong, so it didn't send. Try again, or email us at {{email}}."; err.hidden=false; return }
       document.getElementById('sentName').textContent=data.name.trim().split(' ')[0];
-      document.getElementById('sentMsg').textContent=ok?"We'll be in touch.":"Something went wrong, so it didn't send. Email us at {{email}} instead.";
-      btn.disabled=false; btn.textContent='Send'; f.reset(); f.hidden=true; sent.hidden=false;
+      document.getElementById('sentMsg').textContent="We'll be in touch.";
+      f.reset(); f.hidden=true; sent.hidden=false;
     };
     fetch(CONTACT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>r.ok?r.json():{}).then(j=>done(j.ok===true)).catch(()=>done(false)); // endpoint must answer {"ok":true}
   });
