@@ -42,7 +42,7 @@ nav .home{font-size:.9em}
 #menuBtn{background:none;border:0;color:#fff;font:300 18px Rubik,sans-serif;letter-spacing:-.03em;min-height:44px;padding:0 4px;cursor:pointer}
 
 /* hero */
-.hero{position:relative;margin:15px auto 0;width:calc(100% - 30px);height:clamp(560px,calc(100svh - 30px),1027px);border-radius:20px;overflow:hidden;background:#121212}
+.hero{position:relative;margin:15px auto 0;scroll-margin-top:20px;width:calc(100% - 30px);height:clamp(560px,calc(100svh - 30px),1027px);border-radius:20px;overflow:hidden;background:#121212}
 /* hero: muted looping montage; a still photo under reduced motion */
 .slides{position:absolute;inset:0;height:115%;will-change:transform;animation:settle 2.2s var(--ease) both}
 @keyframes settle{from{filter:brightness(.2)}}
@@ -959,6 +959,7 @@ nav.addEventListener('click',e=>{ if(e.target.closest('#navLinks a, .home, .mboo
     nav.querySelector('.navbtn').classList.toggle('on', v=='contact');
     if(v=='home') heroVideo.resume(); else heroVideo.pause();
     if (v!='home') scrollTo(0,0);
+    else if (h=='top') scrollTo(0,0);
     else if (h){ const el=document.getElementById(h); if(el) el.scrollIntoView() }
     if (v=='contact' && pendingType){ const r=document.getElementById('t-'+pendingType); if(r) r.checked=true; pendingType='' }
     if (v=='contact' && pendingPkg){ const m=document.getElementById('f-msg'); if(!m.value.trim()||m.value.startsWith('Interested in: ')) m.value='Interested in: '+pendingPkg; pendingPkg='' }
