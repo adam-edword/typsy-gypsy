@@ -61,10 +61,13 @@ nav .home{font-size:.9em}
 /* hero play button: only for people whose video doesn't autoplay (reduced motion, iPhone Low Power Mode) */
 .hero.still video{opacity:0}
 .hero video::-webkit-media-controls,.hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.heroplay{position:absolute;z-index:4;right:clamp(20px,4%,56px);bottom:clamp(40px,7.5%,80px);width:56px;height:56px;border-radius:50%;border:1.5px solid var(--cream);background:rgba(13,13,13,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .3s,color .3s,scale .3s var(--ease)}
+.heroplay{position:absolute;z-index:4;right:clamp(20px,4%,56px);bottom:clamp(40px,7.5%,80px);display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--cream);font:400 15px/1.25 Rubik,sans-serif;letter-spacing:-.01em;text-align:left;cursor:pointer}
 .heroplay[hidden]{display:none}
-.heroplay:hover,.heroplay:focus-visible{background:var(--cream);color:#000;scale:1.06}
-.heroplay:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.hp-ico{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--cream);background:rgba(13,13,13,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:background .3s,color .3s,scale .3s var(--ease)}
+.heroplay:hover .hp-ico,.heroplay:focus-visible .hp-ico{background:var(--cream);color:#000;scale:1.06}
+.heroplay:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:999px}
+.hp-note{order:-1;max-width:24ch;padding:8px 14px;border-radius:999px;background:rgba(13,13,13,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hp-note:empty{display:none}
 .heroplay svg{width:22px;height:22px;fill:currentColor}
 .heroplay .i-pause,.heroplay.on .i-play{display:none}
 .heroplay.on .i-pause{display:inline}
@@ -368,7 +371,9 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
   body.locked{overflow:hidden}
   .hero{margin-top:10px;width:calc(100% - 20px);height:calc(100svh - 20px);min-height:540px}
   .hero-copy{left:20px;right:20px;bottom:32px}
-  .heroplay{right:20px;bottom:32px;width:52px;height:52px}
+  .heroplay{right:20px;bottom:auto;top:calc(72px + env(safe-area-inset-top))}
+  .hp-ico{width:52px;height:52px}
+  .hp-note{font-size:14px;border-radius:18px}
   .hero p{max-width:22ch}
   .shows{margin-top:72px;padding-bottom:110px}
   .shows h2,.songs h2{font-size:44px}
@@ -427,7 +432,7 @@ nav .navbtn.on{font-family:Rubik,sans-serif;color:#000}
     <video id="heroVid" src="video/hero.mp4" poster="video/hero-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
   <canvas class="grain" id="grain" aria-hidden="true"></canvas>
-  <button class="heroplay" id="heroPlay" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <button class="heroplay" id="heroPlay" type="button" aria-label="Play the video" hidden><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span><span class="hp-note" id="heroNote" aria-hidden="true"></span></button>
   <div class="hero-copy" id="heroCopy">
     <h1 class="spray clip" id="word" aria-label="Typsy Gypsy">TYPSY GYPSY</h1>
     {{hero_text}}
@@ -880,11 +885,14 @@ function grainTile(base, strength, size=256){
 // the still photo shows with a play button and nothing moves until it's tapped
 const heroVideo={};
 {
-  const v=document.getElementById('heroVid'), hero=document.getElementById('top'), b=document.getElementById('heroPlay');
-  let manual=matchMedia('(prefers-reduced-motion: reduce)').matches, tapped=false;
+  const v=document.getElementById('heroVid'), hero=document.getElementById('top'), b=document.getElementById('heroPlay'), note=document.getElementById('heroNote');
+  // ?reducedmotion on the address shows what reduced-motion visitors see, for checking on any device
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]reducedmotion\b/.test(location.search);
+  let manual=reduced, tapped=false;
   const icon=on=>{ b.classList.toggle('on',on); b.setAttribute('aria-label',on?'Pause the video':'Play the video') };
-  const toManual=()=>{ manual=true; if(v.paused) hero.classList.add('still'); b.hidden=false; icon(!v.paused) };
-  const play=()=>v.play().then(()=>{ hero.classList.remove('still'); if(manual) icon(true) }).catch(toManual);
+  // a short note beside the button says why it isn't playing; it goes away once the video plays
+  const toManual=()=>{ manual=true; if(v.paused){ hero.classList.add('still'); if(!tapped) note.textContent=reduced?'Reduced motion is on, tap to play':'Tap to play' } b.hidden=false; icon(!v.paused) };
+  const play=()=>v.play().then(()=>{ hero.classList.remove('still'); note.textContent=''; if(manual) icon(true) }).catch(toManual);
   b.addEventListener('click',()=>{ if(v.paused){ tapped=true; play() } else { tapped=false; v.pause(); icon(false) } });
   // the router calls these when leaving or coming back to the home page
   heroVideo.resume=()=>{ if(!manual||tapped) play() };
